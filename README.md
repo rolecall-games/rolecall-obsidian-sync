@@ -147,6 +147,20 @@ and your next push sends it without asking anything of you. A note that already 
 never changed, unless RoleCall says its value is wrong or was emptied. A note saved with a
 byte-order mark, or with an unclosed `---`, is left alone; RoleCall still knows which NPC it is.
 
+RoleCall reads some properties of these notes as the NPC's, place's, group's or quest's own fields,
+and writes them back when you change the field in RoleCall. For a place, `establishment` says what
+kind of establishment it is:
+
+```yaml
+establishment: tavern
+```
+
+It takes `tavern`, `shop`, `temple`, `guildhall` or `stronghold`, in lower case. Leave the line out
+for a place that is none of them. Any other word is not saved: the place keeps what it had, and
+its page in RoleCall says the value was refused. Who is found at a place, and whether they own it,
+work there or are regulars, is set in RoleCall and is not a property. The plugin needs no update
+for this; it sends the line like any other.
+
 After a push, the notice may also say:
 
 - **`RoleCall kept N entity notes you deleted`** — a note that belongs to an NPC, place, group or
